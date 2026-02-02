@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rummy Gold - Play & Win</title>
+    <style>
+        :root { --gold: #ffd700; --bg: #073318; --card: #1a1a1a; }
+        body { margin: 0; background: var(--bg); color: white; font-family: sans-serif; text-align: center; }
+        
+        /* Header */
+        header { background: #000; padding: 15px; border-bottom: 2px solid var(--gold); display: flex; justify-content: space-between; align-items: center; }
+        .wallet { background: rgba(255,215,0,0.2); padding: 5px 15px; border-radius: 20px; border: 1px solid var(--gold); }
+
+        /* Game Grid */
+        .container { padding: 15px; }
+        .banner { width: 100%; border-radius: 10px; margin-bottom: 20px; }
+        .game-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .game-card { background: var(--card); border-radius: 10px; border: 1px solid #333; overflow: hidden; }
+        .game-card img { width: 100%; height: 100px; object-fit: cover; }
+        .play-btn { background: var(--gold); color: black; border: none; width: 100%; padding: 10px; font-weight: bold; cursor: pointer; }
+
+        /* Login Modal */
+        .overlay { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); z-index:100; }
+        .modal { display:none; position:fixed; top:50%; left:50%; transform:translate(-50%, -50%); background:white; color:black; padding:25px; border-radius:15px; z-index:101; width: 80%; max-width: 320px; }
+        input { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
+        .otp-box { color: red; font-weight: bold; font-size: 22px; background: #eee; padding: 10px; border-radius: 5px; }
+
+        /* Admin/Download Button */
+        .download-btn { position: fixed; bottom: 20px; right: 20px; background: #27ae60; color: white; padding: 15px 25px; border-radius: 50px; text-decoration: none; font-weight: bold; box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
+    </style>
+</head>
+<body>
+
+<header>
+    <div style="color:var(--gold); font-weight:bold;">RUMMY GOLD</div>
+    <div class="wallet">৳<span id="bal">0</span></div>
+</header>
+
+<div class="container">
+    <img src="https://img.freepik.com/free-vector/poker-table-background-with-cards-chips_1017-18453.jpg" class="banner">
+    
+    <div class="game-grid">
+        <div class="game-card" onclick="openLogin()">
+            <img src="https://img.freepik.com/free-vector/casino-gamble-chips-poker-cards-background_1017-18018.jpg">
+            <p>Point Rummy</p>
+            <button class="play-btn">PLAY</button>
+        </div>
+        <div class="game-card" onclick="openLogin()">
+            <img src="https://img.freepik.com/free-vector/poker-club-emblem_1284-18455.jpg">
+            <p>Deal Rummy</p>
+            <button class="play-btn">PLAY</button>
+        </div>
+    </div>
+</div>
+
+<div class="overlay" id="overlay"></div>
+<div class="modal" id="loginModal">
+    <h3 id="mTitle">Sign Up & Get ৳10</h3>
+    <div id="step1">
+        <input type="number" id="phone" placeholder="Enter Phone Number">
+        <button class="play-btn" onclick="sendOTP()">Get OTP</button>
+    </div>
+    <div id="step2" style="display:none;">
+        <p>Your AI OTP Code:</p>
+        <div class="otp-box" id="aiOtp"></div>
+        <input type="number" id="otpIn" placeholder="Enter Code Above">
+        <button class="play-btn" onclick="finishLogin()">Verify & Login</button>
+    </div>
+</div>
+
+<a href="https://github.com/pothershath/Vip-Game-/archive/refs/heads/main.zip" class="download-btn">DOWNLOAD APP</a>
+
+<script>
+    // ব্যালেন্স লোড করা
+    let balance = localStorage.getItem('user_bal') || 0;
+    document.getElementById('bal').innerText = balance;
+
+    function openLogin() {
+        if(localStorage.getItem('isLogged')) {
+            alert("গেম শুরু হচ্ছে...");
+        } else {
+            document.getElementById('loginModal').style.display = 'block';
+            document.getElementById('overlay').style.display = 'block';
+        }
+    }
+
+    function sendOTP() {
+        let p = document.getElementById('phone').value;
+        if(p.length < 10) return alert("সঠিক নম্বর দিন");
+        
+        let code = Math.floor(1000 + Math.random() * 9000);
+        document.getElementById('aiOtp').innerText = code;
+        document.getElementById('step1').style.display = 'none';
+        document.getElementById('step2').style.display = 'block';
+        document.getElementById('mTitle').innerText = "Verification";
+    }
+
+    function finishLogin() {
+        let otp = document.getElementById('otpIn').value;
+        if(otp == document.getElementById('aiOtp').innerText) {
+            localStorage.setItem('isLogged', 'true');
+            localStorage.setItem('user_bal', '10'); // সাইন আপ বোনাস
+            alert("অভিনন্দন! আপনি ৳১০ বোনাস পেয়েছেন।");
+            location.reload();
+        } else {
+            alert("ভুল ওটিপি!");
+        }
+    }
+</script>
+
+</body>
+</html>
